@@ -15,11 +15,16 @@ export default defineConfig(async () => {
         exclude: ['**/*.test.tsx', '**/*.test.ts', '**/*.stories.tsx'],
       }),
     ],
+    test: {
+      environment: 'jsdom',
+      setupFiles: ['./src/test-setup.ts'],
+    },
     build: {
       lib: {
         entry: {
           index: resolve(__dirname, 'src/index.ts'),
           validators: resolve(__dirname, 'src/validators/index.ts'),
+          'editor/index': resolve(__dirname, 'src/editor/index.ts'),
         },
         formats: ['es', 'cjs'],
         fileName: (format, entryName) => {
@@ -28,7 +33,7 @@ export default defineConfig(async () => {
         },
       },
       rollupOptions: {
-        external: ['react', 'react-dom', 'react/jsx-runtime'],
+        external: ['react', 'react-dom', 'react/jsx-runtime', '@measured/puck'],
         output: {
           globals: {
             react: 'React',
